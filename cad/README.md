@@ -144,6 +144,16 @@ every check passes.
 | Drop-in gaps (servo, breadboard, battery, horn) | 0.25 mm each side |
 | Motor sleeve | 0.15 mm gap + 0.2 mm crush ribs each side |
 
+## Model versions
+
+The 3D model has its own version number in [`MODEL_VERSION`](MODEL_VERSION),
+separate from the app version. Each model version is a tagged release
+(`model-v1`, `model-v2`, ...) with the Fusion files attached.
+
+| Model | Date | What's in it |
+|---|---|---|
+| [v1](https://github.com/PhamAnhHoangg/ELEGOO-2560-fan-OpenCV/releases/tag/model-v1) | 2026-12-08 | First model: printed base + fan bracket, every electronic part, 13 jumper wires, motor leads, USB cable, 9 screws (37 components), Fusion script with servo and blade joints |
+
 ## Change a size
 
 All sizes are at the top of [`face_fan_cad.py`](face_fan_cad.py); the detailed

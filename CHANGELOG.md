@@ -4,6 +4,12 @@ All notable changes to this project. Versions follow [Semantic Versioning](https
 The version lives in [`VERSION`](VERSION); the sketch prints it at start-up and
 `face_fan.py` has it as `__version__`.
 
+## 3D model v1 - 2026-12-08
+
+First version of the 3D model (tag `model-v1`, number in
+[`cad/MODEL_VERSION`](cad/MODEL_VERSION)): the full face fan for Fusion with
+37 components, see [`cad/README.md`](cad/README.md).
+
 ## [1.5.0] - 2026-12-08
 
 ### Changed
