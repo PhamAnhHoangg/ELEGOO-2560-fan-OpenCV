@@ -4,6 +4,15 @@ All notable changes to this project. Versions follow [Semantic Versioning](https
 The version lives in [`VERSION`](VERSION); the sketch prints it at start-up and
 `face_fan.py` has it as `__version__`.
 
+## [1.2.0] - 2026-12-07
+
+### Added
+- ROS 2 sim on any computer: Docker image with ROS 2 Jazzy, the face fan
+  package and RViz shown in the web browser (noVNC). `cd ros2 && docker compose up`,
+  then open http://localhost:6080. Works on Windows, Mac (also Apple Silicon) and Linux.
+- GitHub Actions builds the image, checks the sim topics, saves a screenshot of
+  RViz, and publishes the image as `ghcr.io/phamanhhoangg/face-fan-ros2-sim`.
+
 ## [1.1.0] - 2026-12-07
 
 ### Added
@@ -32,5 +41,6 @@ First working release, tested on a real ELEGOO Mega 2560.
 - Demo videos, README with setup and troubleshooting.
 - GitHub Actions: compile the sketch, check the Python script, automatic releases.
 
+[1.2.0]: https://github.com/PhamAnhHoangg/ELEGOO-2560-fan-OpenCV/releases/tag/v1.2.0
 [1.1.0]: https://github.com/PhamAnhHoangg/ELEGOO-2560-fan-OpenCV/releases/tag/v1.1.0
 [1.0.0]: https://github.com/PhamAnhHoangg/ELEGOO-2560-fan-OpenCV/releases/tag/v1.0.0

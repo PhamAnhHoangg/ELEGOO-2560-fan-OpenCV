@@ -40,6 +40,29 @@ flowchart LR
 | `/face_fan/board` | `std_msgs/String` | lines printed by the Mega |
 | `/face_fan/connected` | `std_msgs/Bool` | true while the serial port is open |
 
+## Quick start: the sim on any computer (Docker)
+
+No ROS 2 install needed, only [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+(Windows, Mac, Linux). From the repo folder:
+
+```bash
+cd ros2
+docker compose up
+```
+
+Open **<http://localhost:6080>** in your browser: RViz runs inside the
+container and shows the fan following the sim face (same as step 3 below).
+`Ctrl+C` stops it.
+
+- The first run downloads the ready image from GitHub Packages. To build it
+  yourself instead: `docker compose up --build`.
+- Without compose: `docker run --rm -p 6080:6080 ghcr.io/phamanhhoangg/face-fan-ros2-sim`
+- Other launch options: `docker run --rm -p 6080:6080 -e LAUNCH_ARGS="source:=sim show_window:=true" ghcr.io/phamanhhoangg/face-fan-ros2-sim`
+- Look at the topics from inside: `docker compose exec face-fan-sim bash -c "source /ws/install/setup.bash && ros2 topic echo /face_fan/command"`
+- Real webcam and Mega in Docker work on a **Linux** host only:
+  `docker run --rm -p 6080:6080 --device /dev/video0 --device /dev/ttyACM0 -e LAUNCH_ARGS="port:=/dev/ttyACM0" ghcr.io/phamanhhoangg/face-fan-ros2-sim`.
+  On Windows and Mac use the full install below for the real fan.
+
 ## 1. Install ROS 2
 
 You need **Ubuntu 24.04 with ROS 2 Jazzy**. On Windows that means WSL2:
@@ -163,7 +186,9 @@ python -m pytest ros2/face_fan_ros/test
 ```
 
 CI also builds the package on ROS 2 Jazzy, runs the tests with `colcon test`
-and starts the sim demo to check that commands and joint states come out.
+and starts the sim demo to check that commands and joint states come out. The
+**ROS 2 sim image** workflow builds the Docker image, checks the topics, saves
+a screenshot of RViz as a build artifact, and publishes the image.
 
 ## Troubleshooting
 
@@ -173,5 +198,7 @@ and starts the sim demo to check that commands and joint states come out.
 | No picture from the stream URL | Windows firewall: allow Python on private networks. Check the IP with `ip route show default` in Ubuntu. |
 | `can't open /dev/ttyACM0` | Run `usbipd attach` again, close the Arduino Serial Monitor, check `ls /dev/ttyACM* /dev/ttyUSB*`, and the `dialout` group. |
 | `OpenCV face finder file not found` | `sudo apt install opencv-data`. |
+| `docker compose up` says the image is denied or not found | Build it yourself: `docker compose up --build`. |
+| Browser page at localhost:6080 stays black | Wait 20 s for RViz to start, then reload. |
 | RViz shows the model but it doesn't move | Is `fan_controller` running? `ros2 topic echo /joint_states`. |
 | The real fan turns the other way than RViz | Swap `left_angle` / `right_angle` in the YAML to match the sketch. |

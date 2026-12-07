@@ -1,0 +1,13 @@
+# Face Fan ROS 2 sim on any computer:
+#   docker compose up            (add --build to build it yourself)
+#   then open http://localhost:6080
+services:
+  face-fan-sim:
+    image: ghcr.io/phamanhhoangg/face-fan-ros2-sim:latest
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    ports:
+      - "6080:6080"
+    environment:
+      LAUNCH_ARGS: "source:=sim"
