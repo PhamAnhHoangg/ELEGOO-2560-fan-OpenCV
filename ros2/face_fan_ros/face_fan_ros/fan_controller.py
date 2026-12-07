@@ -107,7 +107,7 @@ class FanController(Node):
             head.pose.position.y = d * math.sin(yaw)
             head.pose.position.z = PIVOT_Z + 0.04
             head.pose.orientation.w = 1.0
-            head.scale.x = head.scale.y = head.scale.z = 0.12
+            head.scale.x = head.scale.y = head.scale.z = 0.08
             head.color.r, head.color.g, head.color.b, head.color.a = 0.95, 0.75, 0.55, 1.0
         else:
             head.action = Marker.DELETE
@@ -119,10 +119,10 @@ class FanController(Node):
         air.ns, air.id, air.type = "airflow", 0, Marker.ARROW
         if st["fan_pct"] > 0:
             air.action = Marker.ADD
-            length = 0.1 + 0.4 * st["fan_pct"] / 100.0
+            length = 0.06 + 0.2 * st["fan_pct"] / 100.0
             air.points = [Point(x=0.045, y=0.0, z=0.0147), Point(x=0.045 + length, y=0.0, z=0.0147)]
             air.pose.orientation.w = 1.0
-            air.scale.x, air.scale.y, air.scale.z = 0.012, 0.03, 0.04
+            air.scale.x, air.scale.y, air.scale.z = 0.008, 0.02, 0.025
             air.color.r, air.color.g, air.color.b, air.color.a = 0.3, 0.7, 1.0, 0.6
         else:
             air.action = Marker.DELETE
@@ -133,9 +133,9 @@ class FanController(Node):
         text.header.stamp = stamp
         text.ns, text.id, text.type = "label", 0, Marker.TEXT_VIEW_FACING
         text.action = Marker.ADD
-        text.pose.position.z = 0.25
+        text.pose.position.z = 0.17
         text.pose.orientation.w = 1.0
-        text.scale.z = 0.035
+        text.scale.z = 0.016
         text.color.r = text.color.g = text.color.b = text.color.a = 1.0
         who = "face seen" if st["face_seen"] else "nobody here"
         text.text = f"{who} | sent {line} | servo {st['servo_deg']:.0f} deg | fan {st['fan_pct']}%"

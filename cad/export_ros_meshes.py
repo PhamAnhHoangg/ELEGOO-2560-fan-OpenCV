@@ -130,10 +130,15 @@ def write_urdf(visuals, pan_xyz, fan_xyz):
            '     pan_joint = SG90 servo (0 = looking forward, + = turned to the fan\'s left)',
            '     fan_joint = DC motor spinning the blade -->',
            '<robot name="face_fan">', '']
+    # RViz paints every visual of a link in the first visual's colour, so each
+    # colour gets its own small link, fixed to base_link / horn_link / blade_link
     for lk in ("base_link", "horn_link", "blade_link"):
-        out.append(f'  <link name="{lk}">')
-        out.append("".join(vis_xml(f, c) for f, c in visuals[lk]).rstrip("\n"))
-        out.append("  </link>")
+        out.append(f'  <link name="{lk}"/>')
+        for f, c in visuals[lk]:
+            sub = f[:-4] + "_link"
+            out.append(f'  <link name="{sub}">\n' + vis_xml(f, c) + '  </link>')
+            out.append(f'  <joint name="{f[:-4]}_fixed" type="fixed">\n'
+                       f'    <parent link="{lk}"/>\n    <child link="{sub}"/>\n  </joint>')
     out += [f'''
   <joint name="pan_joint" type="revolute">
     <parent link="base_link"/>

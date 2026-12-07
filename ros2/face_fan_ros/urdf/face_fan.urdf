@@ -5,124 +5,289 @@
      fan_joint = DC motor spinning the blade -->
 <robot name="face_fan">
 
-  <link name="base_link">
+  <link name="base_link"/>
+  <link name="base_00abc2_link">
     <visual>
       <geometry><mesh filename="package://face_fan_ros/meshes/base_00abc2.stl"/></geometry>
       <material name="c00abc2"><color rgba="0.000 0.670 0.760 1"/></material>
     </visual>
+  </link>
+  <joint name="base_00abc2_fixed" type="fixed">
+    <parent link="base_link"/>
+    <child link="base_00abc2_link"/>
+  </joint>
+  <link name="base_0d6b9e_link">
     <visual>
       <geometry><mesh filename="package://face_fan_ros/meshes/base_0d6b9e.stl"/></geometry>
       <material name="c0d6b9e"><color rgba="0.050 0.420 0.620 1"/></material>
     </visual>
+  </link>
+  <joint name="base_0d6b9e_fixed" type="fixed">
+    <parent link="base_link"/>
+    <child link="base_0d6b9e_link"/>
+  </joint>
+  <link name="base_141414_link">
     <visual>
       <geometry><mesh filename="package://face_fan_ros/meshes/base_141414.stl"/></geometry>
       <material name="c141414"><color rgba="0.080 0.080 0.080 1"/></material>
     </visual>
+  </link>
+  <joint name="base_141414_fixed" type="fixed">
+    <parent link="base_link"/>
+    <child link="base_141414_link"/>
+  </joint>
+  <link name="base_147333_link">
     <visual>
       <geometry><mesh filename="package://face_fan_ros/meshes/base_147333.stl"/></geometry>
       <material name="c147333"><color rgba="0.080 0.450 0.200 1"/></material>
     </visual>
+  </link>
+  <joint name="base_147333_fixed" type="fixed">
+    <parent link="base_link"/>
+    <child link="base_147333_link"/>
+  </joint>
+  <link name="base_1f87e6_link">
     <visual>
       <geometry><mesh filename="package://face_fan_ros/meshes/base_1f87e6.stl"/></geometry>
       <material name="c1f87e6"><color rgba="0.120 0.530 0.900 1"/></material>
     </visual>
+  </link>
+  <joint name="base_1f87e6_fixed" type="fixed">
+    <parent link="base_link"/>
+    <child link="base_1f87e6_link"/>
+  </joint>
+  <link name="base_263338_link">
     <visual>
       <geometry><mesh filename="package://face_fan_ros/meshes/base_263338.stl"/></geometry>
       <material name="c263338"><color rgba="0.150 0.200 0.220 1"/></material>
     </visual>
+  </link>
+  <joint name="base_263338_fixed" type="fixed">
+    <parent link="base_link"/>
+    <child link="base_263338_link"/>
+  </joint>
+  <link name="base_2659d9_link">
     <visual>
       <geometry><mesh filename="package://face_fan_ros/meshes/base_2659d9.stl"/></geometry>
       <material name="c2659d9"><color rgba="0.150 0.350 0.850 1"/></material>
     </visual>
+  </link>
+  <joint name="base_2659d9_fixed" type="fixed">
+    <parent link="base_link"/>
+    <child link="base_2659d9_link"/>
+  </joint>
+  <link name="base_2e2e33_link">
     <visual>
       <geometry><mesh filename="package://face_fan_ros/meshes/base_2e2e33.stl"/></geometry>
       <material name="c2e2e33"><color rgba="0.180 0.180 0.200 1"/></material>
     </visual>
+  </link>
+  <joint name="base_2e2e33_fixed" type="fixed">
+    <parent link="base_link"/>
+    <child link="base_2e2e33_link"/>
+  </joint>
+  <link name="base_333340_link">
     <visual>
       <geometry><mesh filename="package://face_fan_ros/meshes/base_333340.stl"/></geometry>
       <material name="c333340"><color rgba="0.200 0.200 0.250 1"/></material>
     </visual>
+  </link>
+  <joint name="base_333340_fixed" type="fixed">
+    <parent link="base_link"/>
+    <child link="base_333340_link"/>
+  </joint>
+  <link name="base_33f24c_link">
     <visual>
       <geometry><mesh filename="package://face_fan_ros/meshes/base_33f24c.stl"/></geometry>
       <material name="c33f24c"><color rgba="0.200 0.950 0.300 1"/></material>
     </visual>
+  </link>
+  <joint name="base_33f24c_fixed" type="fixed">
+    <parent link="base_link"/>
+    <child link="base_33f24c_link"/>
+  </joint>
+  <link name="base_785447_link">
     <visual>
       <geometry><mesh filename="package://face_fan_ros/meshes/base_785447.stl"/></geometry>
       <material name="c785447"><color rgba="0.470 0.330 0.280 1"/></material>
     </visual>
+  </link>
+  <joint name="base_785447_fixed" type="fixed">
+    <parent link="base_link"/>
+    <child link="base_785447_link"/>
+  </joint>
+  <link name="base_8f24ab_link">
     <visual>
       <geometry><mesh filename="package://face_fan_ros/meshes/base_8f24ab.stl"/></geometry>
       <material name="c8f24ab"><color rgba="0.560 0.140 0.670 1"/></material>
     </visual>
+  </link>
+  <joint name="base_8f24ab_fixed" type="fixed">
+    <parent link="base_link"/>
+    <child link="base_8f24ab_link"/>
+  </joint>
+  <link name="base_b2b8bf_link">
     <visual>
       <geometry><mesh filename="package://face_fan_ros/meshes/base_b2b8bf.stl"/></geometry>
       <material name="cb2b8bf"><color rgba="0.700 0.720 0.750 1"/></material>
     </visual>
+  </link>
+  <joint name="base_b2b8bf_fixed" type="fixed">
+    <parent link="base_link"/>
+    <child link="base_b2b8bf_link"/>
+  </joint>
+  <link name="base_c7c7cc_link">
     <visual>
       <geometry><mesh filename="package://face_fan_ros/meshes/base_c7c7cc.stl"/></geometry>
       <material name="cc7c7cc"><color rgba="0.780 0.780 0.800 1"/></material>
     </visual>
+  </link>
+  <joint name="base_c7c7cc_fixed" type="fixed">
+    <parent link="base_link"/>
+    <child link="base_c7c7cc_link"/>
+  </joint>
+  <link name="base_d9b240_link">
     <visual>
       <geometry><mesh filename="package://face_fan_ros/meshes/base_d9b240.stl"/></geometry>
       <material name="cd9b240"><color rgba="0.850 0.700 0.250 1"/></material>
     </visual>
+  </link>
+  <joint name="base_d9b240_fixed" type="fixed">
+    <parent link="base_link"/>
+    <child link="base_d9b240_link"/>
+  </joint>
+  <link name="base_e63836_link">
     <visual>
       <geometry><mesh filename="package://face_fan_ros/meshes/base_e63836.stl"/></geometry>
       <material name="ce63836"><color rgba="0.900 0.220 0.210 1"/></material>
     </visual>
+  </link>
+  <joint name="base_e63836_fixed" type="fixed">
+    <parent link="base_link"/>
+    <child link="base_e63836_link"/>
+  </joint>
+  <link name="base_e6e6e6_link">
     <visual>
       <geometry><mesh filename="package://face_fan_ros/meshes/base_e6e6e6.stl"/></geometry>
       <material name="ce6e6e6"><color rgba="0.900 0.900 0.900 1"/></material>
     </visual>
+  </link>
+  <joint name="base_e6e6e6_fixed" type="fixed">
+    <parent link="base_link"/>
+    <child link="base_e6e6e6_link"/>
+  </joint>
+  <link name="base_ebebf2_link">
     <visual>
       <geometry><mesh filename="package://face_fan_ros/meshes/base_ebebf2.stl"/></geometry>
       <material name="cebebf2"><color rgba="0.920 0.920 0.950 1"/></material>
     </visual>
+  </link>
+  <joint name="base_ebebf2_fixed" type="fixed">
+    <parent link="base_link"/>
+    <child link="base_ebebf2_link"/>
+  </joint>
+  <link name="base_f2bf1a_link">
     <visual>
       <geometry><mesh filename="package://face_fan_ros/meshes/base_f2bf1a.stl"/></geometry>
       <material name="cf2bf1a"><color rgba="0.950 0.750 0.100 1"/></material>
     </visual>
+  </link>
+  <joint name="base_f2bf1a_fixed" type="fixed">
+    <parent link="base_link"/>
+    <child link="base_f2bf1a_link"/>
+  </joint>
+  <link name="base_f2f2ed_link">
     <visual>
       <geometry><mesh filename="package://face_fan_ros/meshes/base_f2f2ed.stl"/></geometry>
       <material name="cf2f2ed"><color rgba="0.950 0.950 0.930 1"/></material>
     </visual>
+  </link>
+  <joint name="base_f2f2ed_fixed" type="fixed">
+    <parent link="base_link"/>
+    <child link="base_f2f2ed_link"/>
+  </joint>
+  <link name="base_fa8c00_link">
     <visual>
       <geometry><mesh filename="package://face_fan_ros/meshes/base_fa8c00.stl"/></geometry>
       <material name="cfa8c00"><color rgba="0.980 0.550 0.000 1"/></material>
     </visual>
+  </link>
+  <joint name="base_fa8c00_fixed" type="fixed">
+    <parent link="base_link"/>
+    <child link="base_fa8c00_link"/>
+  </joint>
+  <link name="base_fad91a_link">
     <visual>
       <geometry><mesh filename="package://face_fan_ros/meshes/base_fad91a.stl"/></geometry>
       <material name="cfad91a"><color rgba="0.980 0.850 0.100 1"/></material>
     </visual>
   </link>
-  <link name="horn_link">
+  <joint name="base_fad91a_fixed" type="fixed">
+    <parent link="base_link"/>
+    <child link="base_fad91a_link"/>
+  </joint>
+  <link name="horn_link"/>
+  <link name="horn_c7c7cc_link">
     <visual>
       <geometry><mesh filename="package://face_fan_ros/meshes/horn_c7c7cc.stl"/></geometry>
       <material name="cc7c7cc"><color rgba="0.780 0.780 0.800 1"/></material>
     </visual>
+  </link>
+  <joint name="horn_c7c7cc_fixed" type="fixed">
+    <parent link="horn_link"/>
+    <child link="horn_c7c7cc_link"/>
+  </joint>
+  <link name="horn_d9b240_link">
     <visual>
       <geometry><mesh filename="package://face_fan_ros/meshes/horn_d9b240.stl"/></geometry>
       <material name="cd9b240"><color rgba="0.850 0.700 0.250 1"/></material>
     </visual>
+  </link>
+  <joint name="horn_d9b240_fixed" type="fixed">
+    <parent link="horn_link"/>
+    <child link="horn_d9b240_link"/>
+  </joint>
+  <link name="horn_f2f2ed_link">
     <visual>
       <geometry><mesh filename="package://face_fan_ros/meshes/horn_f2f2ed.stl"/></geometry>
       <material name="cf2f2ed"><color rgba="0.950 0.950 0.930 1"/></material>
     </visual>
+  </link>
+  <joint name="horn_f2f2ed_fixed" type="fixed">
+    <parent link="horn_link"/>
+    <child link="horn_f2f2ed_link"/>
+  </joint>
+  <link name="horn_f2f2f2_link">
     <visual>
       <geometry><mesh filename="package://face_fan_ros/meshes/horn_f2f2f2.stl"/></geometry>
       <material name="cf2f2f2"><color rgba="0.950 0.950 0.950 1"/></material>
     </visual>
+  </link>
+  <joint name="horn_f2f2f2_fixed" type="fixed">
+    <parent link="horn_link"/>
+    <child link="horn_f2f2f2_link"/>
+  </joint>
+  <link name="horn_ffc726_link">
     <visual>
       <geometry><mesh filename="package://face_fan_ros/meshes/horn_ffc726.stl"/></geometry>
       <material name="cffc726"><color rgba="1.000 0.780 0.150 1"/></material>
     </visual>
   </link>
-  <link name="blade_link">
+  <joint name="horn_ffc726_fixed" type="fixed">
+    <parent link="horn_link"/>
+    <child link="horn_ffc726_link"/>
+  </joint>
+  <link name="blade_link"/>
+  <link name="blade_f2731a_link">
     <visual>
       <geometry><mesh filename="package://face_fan_ros/meshes/blade_f2731a.stl"/></geometry>
       <material name="cf2731a"><color rgba="0.950 0.450 0.100 1"/></material>
     </visual>
   </link>
+  <joint name="blade_f2731a_fixed" type="fixed">
+    <parent link="blade_link"/>
+    <child link="blade_f2731a_link"/>
+  </joint>
 
   <joint name="pan_joint" type="revolute">
     <parent link="base_link"/>
