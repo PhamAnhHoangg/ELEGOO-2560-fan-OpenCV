@@ -54,6 +54,18 @@ jobs:
           pip install pytest
           python -m pytest ros2/face_fan_ros/test -v
 
+  cad:
+    name: 3D-printed body fits
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install cadquery
+      - name: Build the parts and run the fit checks
+        run: python cad/face_fan_cad.py
+
   ros2:
     name: ROS 2 package (Jazzy)
     runs-on: ubuntu-24.04

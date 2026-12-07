@@ -4,6 +4,18 @@ All notable changes to this project. Versions follow [Semantic Versioning](https
 The version lives in [`VERSION`](VERSION); the sketch prints it at start-up and
 `face_fan.py` has it as `__version__`.
 
+## [1.3.0] - 2026-12-07
+
+### Added
+- 3D-printable body in [`cad/`](cad/): a base plate with a breadboard tray,
+  Mega mounts (press-fit pins), a 9V battery cradle and a servo tower, plus a
+  fan bracket that clamps to the servo horn and holds the motor. STEP files for
+  Fusion, STL files for slicing, preview pictures.
+- `cad/face_fan_cad.py` makes every file from sizes at the top of the script
+  (change a size, run it again) and checks the fit: no part clashes, the
+  spinning blade clears the base and the tower from -90 to +90 degrees.
+- CI runs the CAD fit checks.
+
 ## [1.2.0] - 2026-12-07
 
 ### Added

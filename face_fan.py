@@ -10,7 +10,7 @@
 import time
 import cv2
 
-__version__ = "1.2.0"   # keep in step with the VERSION file
+__version__ = "1.3.0"   # keep in step with the VERSION file
 
 PORT = "COM3"   # <-- change to YOUR port number
 
