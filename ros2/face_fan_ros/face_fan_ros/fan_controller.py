@@ -26,7 +26,7 @@ from visualization_msgs.msg import Marker, MarkerArray
 from face_fan_ros.fan_logic import (MegaTwin, SendGate, Smoother, command_line,
                                     face_distance, fan_speed, servo_yaw)
 
-PIVOT_Z = 0.075      # height of the fan axle in the URDF (metres)
+PIVOT_Z = 0.077      # height of the motor shaft above the floor in the URDF (metres)
 
 
 class FanController(Node):
@@ -120,7 +120,7 @@ class FanController(Node):
         if st["fan_pct"] > 0:
             air.action = Marker.ADD
             length = 0.1 + 0.4 * st["fan_pct"] / 100.0
-            air.points = [Point(x=0.06, y=0.0, z=0.03), Point(x=0.06 + length, y=0.0, z=0.03)]
+            air.points = [Point(x=0.045, y=0.0, z=0.0147), Point(x=0.045 + length, y=0.0, z=0.0147)]
             air.pose.orientation.w = 1.0
             air.scale.x, air.scale.y, air.scale.z = 0.012, 0.03, 0.04
             air.color.r, air.color.g, air.color.b, air.color.a = 0.3, 0.7, 1.0, 0.6

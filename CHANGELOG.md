@@ -4,6 +4,21 @@ All notable changes to this project. Versions follow [Semantic Versioning](https
 The version lives in [`VERSION`](VERSION); the sketch prints it at start-up and
 `face_fan.py` has it as `__version__`.
 
+## [1.5.0] - 2026-12-08
+
+### Changed
+- RViz now shows the full detailed model from the Fusion / CadQuery design: printed
+  base and bracket, Mega, breadboard, power module, L293D, battery, servo, motor,
+  blade, every jumper wire, the cables and the screws. `cad/export_ros_meshes.py`
+  makes the meshes and the URDF from the CAD, so both always match.
+- Dry-run log is quieter (one line every 5 s) and Docker repeats the browser address.
+
+### Added
+- RViz as a normal desktop window from Docker: `docker compose up window` on
+  Windows (WSLg) and `docker compose up window-linux` on Linux. The browser view
+  stays as the default.
+- CI also starts the window mode and checks that RViz loads the meshes.
+
 ## [1.4.0] - 2026-12-07
 
 ### Added

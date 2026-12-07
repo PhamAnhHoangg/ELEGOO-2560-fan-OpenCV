@@ -155,6 +155,7 @@ repeats the checks.
 pip install cadquery
 python cad/face_fan_cad.py         # parts + fit checks (about a minute)
 python cad/render_previews.py      # preview pictures (Linux needs a display or xvfb-run)
+python cad/export_ros_meshes.py    # same model for the ROS 2 sim in RViz (URDF + meshes)
 ```
 
 Numbers worth checking on your parts first:

@@ -43,16 +43,34 @@ flowchart LR
 ## Quick start: the sim on any computer (Docker)
 
 No ROS 2 install needed, only [Docker Desktop](https://www.docker.com/products/docker-desktop/)
-(Windows, Mac, Linux). From the repo folder:
+(Windows, Mac, Linux). Start Docker Desktop first (it must say **Engine running**),
+then from the repo folder:
+
+**RViz as a normal window** (Windows 10/11, uses WSLg that comes with WSL 2):
+
+```bash
+cd ros2
+docker compose up window
+```
+
+On a Linux desktop: run `xhost +local:` once, then `docker compose up window-linux`.
+
+**RViz in the browser** (any computer, also Mac):
 
 ```bash
 cd ros2
 docker compose up
 ```
 
-Open **<http://localhost:6080>** in your browser: RViz runs inside the
-container and shows the fan following the sim face (same as step 3 below).
-`Ctrl+C` stops it.
+then open **<http://localhost:6080>**.
+
+Either way RViz shows the full 3D model (the same one as in Fusion, every
+part and wire) turning to follow the smiling sim face, with the webcam panel
+next to it. `Ctrl+C` stops it. After an update, get the new image with
+`docker compose pull`.
+
+- If no window appears on Windows: run `wsl --update` in PowerShell, restart
+  Docker Desktop and try again, or use the browser version.
 
 - The first run downloads the ready image from GitHub Packages. To build it
   yourself instead: `docker compose up --build`.
@@ -156,6 +174,14 @@ ros2 run face_fan_ros mega_bridge --ros-args -p port:=/dev/ttyACM0
 ros2 topic pub -r 2 /face_fan/command std_msgs/msg/String "{data: '20,100'}"   # look left, full speed
 ros2 topic pub -r 2 /face_fan/command std_msgs/msg/String "{data: '80,40'}"    # look right, gentle
 ```
+
+## The 3D model
+
+`urdf/face_fan.urdf` and `meshes/` are made from the CAD model in
+[`cad/`](../cad/) by `python cad/export_ros_meshes.py` (needs `pip install cadquery`).
+Change a size in `cad/face_fan_cad.py`, run both scripts again, and Fusion
+and RViz both get the new model. The servo joint (`pan_joint`) and blade joint
+(`fan_joint`) sit on the real servo shaft and motor shaft.
 
 ## Settings
 

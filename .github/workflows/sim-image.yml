@@ -35,19 +35,35 @@ jobs:
           docker exec sim bash -c "source /ws/install/setup.bash && timeout 20 ros2 topic echo --once /face_fan/command"
           docker exec sim bash -c "source /ws/install/setup.bash && timeout 20 ros2 topic echo --once /joint_states"
           docker exec sim bash -c "source /ws/install/setup.bash && ros2 node list"
-      - name: Screenshot of RViz
+      - name: Screenshot of RViz (browser mode)
         if: always()
         run: |
-          sudo apt-get install -y -qq imagemagick > /dev/null
+          sudo apt-get install -y -qq imagemagick x11-apps xvfb > /dev/null
           docker exec sim bash -c "xwd -root -display :1 -silent > /tmp/screen.xwd"
           docker cp sim:/tmp/screen.xwd .
           convert screen.xwd rviz_sim.png
           docker logs sim 2>&1 | tail -40
+          if docker logs sim 2>&1 | grep -iE "could not load resource|error loading mesh|unable to open file"; then
+            echo "::error::RViz could not load the model meshes"; exit 1
+          fi
+      - name: Window mode (RViz on the host screen, like WSLg / Linux)
+        run: |
+          Xvfb :99 -screen 0 1280x800x24 -ac &
+          sleep 2
+          docker run -d --name win -e VIEW=window -e DISPLAY=:99 -v /tmp/.X11-unix:/tmp/.X11-unix face-fan-sim
+          sleep 30
+          docker exec win bash -c "source /ws/install/setup.bash && ros2 node list" | tee nodes.txt
+          grep -q rviz2 nodes.txt || { docker logs win | tail -40; echo "::error::RViz did not start in window mode"; exit 1; }
+          xwd -root -display :99 -silent | convert xwd:- rviz_window.png
+          convert rviz_window.png -resize 900x -quality 70 small.jpg
+          echo "::group::screenshot base64"; base64 -w0 small.jpg; echo; echo "::endgroup::"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: rviz-screenshot
-          path: rviz_sim.png
+          path: |
+            rviz_sim.png
+            rviz_window.png
 
   publish:
     name: Publish to GitHub Packages

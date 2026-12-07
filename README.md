@@ -114,7 +114,7 @@ fine for testing). Take the power module off and add 3 wires: Mega 5V → top
    board box at the top.
 5. Press **Upload** and wait for "Done uploading".
 6. Optional check: open the Serial Monitor at **115200 baud**. You should see
-   `Face Fan (Mega) v1.4.0 ready`. Type `50,80` and press Enter: the servo centres
+   `Face Fan (Mega) v1.5.0 ready`. Type `50,80` and press Enter: the servo centres
    and the fan spins for 2 seconds. **Close the Serial Monitor afterwards.**
 
 ### 2. Run the face tracking
@@ -151,17 +151,18 @@ change the sizes are in
 
 The same fan also runs as a ROS 2 (Jazzy) project in [`ros2/`](ros2/): a face
 detector node, a fan controller node and a serial bridge node that talks to the
-same Mega sketch, plus a 3D model of the fan in RViz that turns and spins with
-the real one.
+same Mega sketch, plus the full 3D model from [`cad/`](cad/) in RViz (every part and wire)
+that turns and spins with the real one.
 
-**Try the sim on any computer** (only [Docker](https://www.docker.com/products/docker-desktop/) needed, no ROS install):
+**Try the sim on any computer** (only [Docker](https://www.docker.com/products/docker-desktop/) needed, no ROS install, start Docker Desktop first):
 
 ```
 cd ros2
-docker compose up
+docker compose up window
 ```
 
-then open <http://localhost:6080> in your browser to see RViz. With ROS 2
+RViz opens as a window (Windows). On a Mac, or if no window appears, run
+`docker compose up` and open <http://localhost:6080> in your browser. With ROS 2
 installed you can run it directly: `ros2 launch face_fan_ros demo.launch.py source:=sim`.
 
 Setup (WSL2 on Windows, sharing the Mega and the webcam), topics and demo tips

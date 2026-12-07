@@ -1,13 +1,45 @@
-# Face Fan ROS 2 sim on any computer:
-#   docker compose up            (add --build to build it yourself)
-#   then open http://localhost:6080
+# Face Fan ROS 2 sim on any computer (Docker Desktop on Windows / Mac, or Docker on Linux).
+#
+#   docker compose up window          Windows 10/11: RViz opens as a normal window (WSLg)
+#   docker compose up window-linux    Linux desktop: RViz window (run `xhost +local:` once first)
+#   docker compose up                 any computer: RViz in the browser at http://localhost:6080
+#
+# Add --build to build the image yourself instead of downloading it.
+x-sim: &sim
+  image: ghcr.io/phamanhhoangg/face-fan-ros2-sim:latest
+  build:
+    context: .
+    dockerfile: docker/Dockerfile
+
 services:
-  face-fan-sim:
-    image: ghcr.io/phamanhhoangg/face-fan-ros2-sim:latest
-    build:
-      context: .
-      dockerfile: docker/Dockerfile
+  face-fan-sim:            # browser (default)
+    <<: *sim
     ports:
       - "6080:6080"
     environment:
+      LAUNCH_ARGS: "source:=sim"
+
+  window:                  # Windows: RViz window through WSLg (comes with Docker Desktop + WSL 2)
+    <<: *sim
+    profiles: [window]
+    volumes:
+      - /run/desktop/mnt/host/wslg/.X11-unix:/tmp/.X11-unix
+      - /run/desktop/mnt/host/wslg:/mnt/wslg
+    environment:
+      VIEW: window
+      DISPLAY: ":0"
+      WAYLAND_DISPLAY: wayland-0
+      XDG_RUNTIME_DIR: /mnt/wslg/runtime-dir
+      PULSE_SERVER: /mnt/wslg/PulseServer
+      LAUNCH_ARGS: "source:=sim"
+
+  window-linux:            # Linux desktop: RViz window on your own screen
+    <<: *sim
+    profiles: [window]
+    network_mode: host
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    environment:
+      VIEW: window
+      DISPLAY: ${DISPLAY:-:0}
       LAUNCH_ARGS: "source:=sim"

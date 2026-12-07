@@ -74,12 +74,12 @@ Visualization Manager:
       Class: rviz_default_plugins/Orbit
       Name: Current View
       Target Frame: <Fixed Frame>
-      Distance: 1.1
+      Distance: 0.75
       Focal Point:
-        X: 0.15
+        X: 0.03
         Y: 0
         Z: 0.05
-      Pitch: 0.5
+      Pitch: 0.45
       Yaw: 0.9
       Near Clip Distance: 0.01
       Field of View: 0.785
