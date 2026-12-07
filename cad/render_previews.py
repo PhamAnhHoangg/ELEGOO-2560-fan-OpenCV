@@ -99,16 +99,21 @@ def crop(path, margin=60):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    base = f.make_base()
     br, zc, yf = f.make_bracket()
     f.BRACKET_INFO = (br, zc, yf)
-
-    printed_base = (0.93, 0.93, 0.96)
+    split = f.make_split()
     printed_br = (1.0, 0.78, 0.15)
     cx, cy = f.BASE_W / 2, f.BASE_D / 2
 
+    def printed(lift=0.0):
+        acts = []
+        for i, (n, sh) in enumerate(split.items()):
+            dz = 0 if n == "Base plate" else lift * (1 + 0.5 * (i % 2))
+            acts.append(actor(sh.translate((0, 0, dz)), f.SPLIT_COLOURS[n]))
+        return acts
+
     # 1. everything assembled, fan turned a little
-    acts = [actor(base, printed_base), actor(f.placed_bracket(br, 25), printed_br)]
+    acts = printed() + [actor(f.placed_bracket(br, 25), printed_br)]
     for name, e in f.kit_parts(25).items():
         acts += [actor(shape, rgb) for _, shape, rgb in e["bodies"]]
     render(acts, "assembly.png", (cx - 260, -230, 260), (cx, cy - 10, 30), zoom=1.25)
@@ -116,16 +121,20 @@ def main():
     render(acts, "wiring_closeup.png", (40, f.tray_y0 - 60, 150), (45, f.tray_y0 + 45, 15), zoom=1.0)
     render(acts, "mega_closeup.png", (f.mega_x0 + 50, f.BASE_D + 90, 120), (f.mega_x0 + 50, f.mega_y0 + 25, 10), zoom=1.0)
 
-    # 2. printed parts only
-    render([actor(base, printed_base)], "printed_base.png", (cx - 220, -220, 260), (cx, cy, 15), zoom=1.3)
+    # 2. printed parts: put together, pulled apart, the bracket
+    render(printed() + [actor(f.placed_bracket(br, 0), printed_br)], "printed_parts.png",
+           (cx - 220, -220, 260), (cx, cy, 15), zoom=1.3)
+    render(printed(lift=35) + [actor(f.placed_bracket(br, 0).translate((0, 0, 95)), printed_br)],
+           "printed_parts_exploded.png", (cx - 240, -240, 230), (cx, cy, 40), zoom=1.25)
     render([actor(br, printed_br)], "printed_bracket.png", (-90, -110, 90), (0, -12, 10), zoom=1.2)
     flip = br.rotate((0, 0, 0), (1, 0, 0), 180)
     render([actor(flip, printed_br)], "printed_bracket_under.png", (-80, -60, 110), (0, 12, -10), zoom=1.2)
 
     # 3. close-up of the fan head
-    acts = [actor(base, printed_base), actor(f.placed_bracket(br, 0), printed_br)]
+    acts = printed() + [actor(f.placed_bracket(br, 0), printed_br)]
     for name, e in f.kit_parts(0).items():
-        if name.startswith(("SG90", "DC motor", "Fan blade", "Servo horn", "Screw M2")) and e["kind"] != "wire":
+        if name.startswith(("SG90", "DC motor", "Fan blade", "Servo horn", "Screw M2", "Screw M3x8")) \
+                and e["kind"] != "wire":
             acts += [actor(shape, rgb) for _, shape, rgb in e["bodies"]]
     tcx, tcy = f.tower_cx, f.tower_cy
     render(acts, "fan_head.png", (tcx - 160, tcy - 140, 130), (tcx, tcy - 10, 60), zoom=1.6)

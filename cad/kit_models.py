@@ -480,3 +480,10 @@ def screw(x, y, z_under_head, d, length, head_d, head_h, colour=METAL, down=(0, 
              .translate((0, 0, head_h * 0.45)))
     s = shank.union(head.cut(cross))
     return s.translate((x, y, z_under_head))
+
+
+def nut(x, y, z0, af=5.5, t=2.4, d=3.0):
+    """Hex nut lying flat, bottom at z0."""
+    n = cq.Workplane("XY").polygon(6, af / math.cos(math.pi / 6)).extrude(t)
+    n = n.edges("not |Z").chamfer(0.3).cut(cq.Workplane("XY").circle(d / 2 * 0.85).extrude(t))
+    return n.translate((x, y, z0))

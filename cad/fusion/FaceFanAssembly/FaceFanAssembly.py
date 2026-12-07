@@ -8,11 +8,11 @@ How to run (Fusion, Windows or Mac):
   4. Select FaceFanAssembly and press Run.
 
 The script opens a new design called "Face Fan", imports
-cad/step/face_fan_assembly.step (one component per part: printed base, fan
-bracket, Mega, breadboard, power module, L293D, servo, horn, motor, blade,
+cad/step/face_fan_assembly.step (one component per part: printed base plate,
+servo tower, breadboard tray, Mega mount, battery holder, fan bracket, Mega, breadboard, power module, L293D, servo, horn, motor, blade,
 battery, battery clip, every jumper wire, servo cable, motor leads, USB cable
 and every screw) and joins them:
-  - Printed base is grounded.
+  - Printed base plate is grounded.
   - Every part that does not move gets a rigid joint to the base.
   - Fan bracket: revolute joint on the servo shaft, -90 to +90 degrees.
     Horn, motor and horn screw are fixed to the bracket, so they turn with it.

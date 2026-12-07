@@ -1,5 +1,5 @@
 {
-  "ground": "Printed base",
+  "ground": "Printed base plate",
   "pan": {
     "axis_point": [
       89.0,
@@ -30,13 +30,19 @@
     "child": "Fan blade"
   },
   "fixed": [
+    "Printed servo tower",
+    "Printed breadboard tray",
+    "Printed mega mount",
+    "Printed battery holder",
     "ELEGOO MEGA 2560 R3",
-    "Screw M3x6 (Mega 1)",
-    "Screw M3x6 (Mega 2)",
-    "Screw M3x6 (Mega 3)",
-    "Screw M3x6 (Mega 4)",
-    "Screw M3x6 (Mega 5)",
-    "Screw M3x6 (Mega 6)",
+    "Screw M3x10 (Mega 1)",
+    "Screw M3x10 (Mega 2)",
+    "Screw M3x10 (Mega 3)",
+    "Screw M3x10 (Mega 4)",
+    "Screw M3x10 (Mega 5)",
+    "Screw M3x10 (Mega 6)",
+    "Screw M3x8 (servo tower 1)",
+    "Screw M3x8 (servo tower 2)",
     "Breadboard 830",
     "Power supply module",
     "L293D motor driver",

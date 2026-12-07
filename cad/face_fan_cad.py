@@ -90,6 +90,7 @@ RIB_H = 0.35              # crush ribs inside the sleeve (squash for a tight fit
 BR_FORWARD = 16.0         # sleeve moved forward so the blade clears the tower when turned
 
 GAP = 6.0                 # space between items on the base
+PRINT_STYLE = "split"     # "split" = plate + separate mounts (fits smaller printers), "one" = one-piece base
 
 
 # ---------------------------------------------------------------------------
@@ -205,6 +206,137 @@ def make_base():
         base = base.union(g)
 
     return base
+
+
+# ---------------------------------------------------------------------------
+# Separate printed parts: a plate + mounts that peg / screw onto it
+# ---------------------------------------------------------------------------
+PLATE_T = 4.0             # plate thickness (its top is the same height as the one-piece base)
+PEG_D, PEG_H = 4.0, 3.0   # pegs on the plate
+PEG_FIT = 0.15            # gap around a peg in its hole
+LUG = 8.0                 # square lug that carries a peg hole
+FLANGE_T = 4.0            # servo tower foot flange
+FLANGE_D = 8.0            # how far the flange sticks out behind the tower
+NUT_AF, NUT_T = 5.5, 2.4  # M3 nut, across flats + thickness
+
+
+def _lug(cx, cy, h):
+    return cbox_(cx, cy, z_top, LUG, LUG, h).edges("|Z").fillet(1.5)
+
+
+def cbox_(cx, cy, z0, dx, dy, dz):
+    return cq.Workplane("XY").box(dx, dy, dz, centered=(True, True, False)).translate((cx, cy, z0))
+
+
+def _peg_hole(x, y):
+    return cyl(x, y, z_top - 0.01, PEG_D + 2 * PEG_FIT, PEG_H + 0.4)
+
+
+def _nut_hole(x, y):
+    """M3 clearance hole through the plate with a hex nut pocket underneath."""
+    h = cyl(x, y, z_top - PLATE_T - 1, 3.4, PLATE_T + 2)
+    nut = (cq.Workplane("XY").polygon(6, (NUT_AF + 0.3) / math.cos(math.pi / 6)).extrude(NUT_T + 0.2)
+           .translate((x, y, z_top - PLATE_T)))
+    return h.union(nut)
+
+
+def split_layout():
+    """Positions of pegs and screws (x, y) that tie the mounts to the plate."""
+    # lugs sit just outside the rim: 2 at the front (either side of the tower),
+    # 1 at the back right (the battery cable runs along the back left)
+    y_front = tray_y0 - LUG / 2 + RIM_T
+    y_back = tray_y0 + tray_w + LUG / 2 - RIM_T
+    tray_pegs = [(EDGE + 20, y_front), (EDGE + tray_l - 20, y_front), (EDGE + tray_l - 20, y_back)]
+    bx1 = bat_x0 + bat_in_l + 2 * RIM_T
+    bat_pegs = [(bx1 + LUG / 2 - RIM_T, bat_y0 + 6), (bx1 + LUG / 2 - RIM_T, bat_y0 + bat_in_w + 2 * RIM_T - 6),
+                (bat_x0 + 14, bat_y0 - LUG / 2 + RIM_T)]
+    tower_screws = [(servo_cx + s * 12.0, tower_y0 + tower_y + FLANGE_D / 2) for s in (-1, 1)]
+    mega_screws = [(mega_x0 + hx, mega_y0 + hy) for hx, hy in MEGA_HOLES]
+    return tray_pegs, bat_pegs, tower_screws, mega_screws
+
+
+def make_split():
+    """name -> solid, all in place (same coordinates as the assembly)."""
+    tray_pegs, bat_pegs, tower_screws, mega_screws = split_layout()
+    parts = {}
+
+    # plate with pegs + nut holes
+    plate = (cq.Workplane("XY").box(BASE_W, BASE_D, PLATE_T, centered=False)
+             .edges("|Z").fillet(6).translate((0, 0, z_top - PLATE_T)))
+    for x, y in tray_pegs + bat_pegs:
+        plate = plate.union(cyl(x, y, z_top, PEG_D, PEG_H).faces(">Z").edges().chamfer(0.5))
+    for x, y in tower_screws + mega_screws:
+        plate = plate.cut(_nut_hole(x, y))
+    parts["Base plate"] = plate
+
+    # servo tower with a foot flange at the back
+    t_x0 = servo_cx - TOWER_X / 2
+    tower = box(t_x0, tower_y0, z_top, TOWER_X, tower_y, TOWER_H).edges("|Z").fillet(2)
+    flange = box(t_x0, tower_y0 + tower_y - 1, z_top, TOWER_X, FLANGE_D + 1, FLANGE_T).edges("|Z").fillet(2)
+    tower = tower.union(flange)
+    cav_l, cav_w = SG_L + 2 * FIT, SG_W + 2 * FIT
+    tower = tower.cut(box(servo_cx - cav_l / 2, tower_cy - cav_w / 2, z_top + 2, cav_l, cav_w, TOWER_H))
+    for side in (-1, 1):
+        tower = tower.cut(cyl(servo_cx + side * SG_SCREW_SPACING / 2, tower_cy, z_tower - 10, 1.8, 10.5))
+    slot_x = servo_cx + cav_l / 2 - 1
+    tower = tower.cut(box(slot_x, tower_cy - CABLE_SLOT_W / 2, z_tower - 24, TOWER_X, CABLE_SLOT_W, 25))
+    g = (cq.Workplane("YZ").polyline([(0, 0), (10, 0), (0, 22)]).close()
+         .extrude(4).translate((servo_cx - 2, tower_y0 + tower_y, z_top)))
+    gx = (cq.Workplane("XZ").polyline([(0, 0), (-10, 0), (0, 22)]).close()
+          .extrude(-4).translate((t_x0, tower_cy - 2, z_top)))
+    tower = tower.union(g).union(gx)
+    for x, y in tower_screws:
+        tower = tower.cut(cyl(x, y, z_top, 3.4, FLANGE_T + 1))
+        tower = tower.cut(cyl(x, y, z_top + FLANGE_T - 0.01, 6.6, 30))      # room for the screw head
+    parts["Servo tower"] = tower
+
+    # breadboard tray: rim + 4 lugs with peg holes
+    tx0 = EDGE
+    tray = box(tx0, tray_y0, z_top, tray_l, tray_w, RIM_H)
+    for x, y in tray_pegs:
+        tray = tray.union(_lug(x, y, RIM_H))
+    tray = tray.cut(box(tx0 + RIM_T, tray_y0 + RIM_T, z_top, bb_in_l, bb_in_w, RIM_H))
+    for y in (tray_y0 - 1, tray_y0 + tray_w - RIM_T - 1):
+        tray = tray.cut(box(tx0 + tray_l / 2 - 12, y, z_top + 1.2, 24, RIM_T + 2, RIM_H))
+    for x, y in tray_pegs:
+        tray = tray.cut(_peg_hole(x, y))
+    parts["Breadboard tray"] = tray
+
+    # Mega mount: 6 standoffs joined by a flat frame, screws go through into nuts
+    posts = None
+    for x, y in mega_screws:
+        p = cyl(x, y, z_top, 6.5, MEGA_STANDOFF_H)
+        posts = p if posts is None else posts.union(p)
+    pts = mega_screws
+    frame = None
+    for (x1, y1), (x2, y2) in [(pts[0], pts[2]), (pts[2], pts[5]), (pts[1], pts[3]), (pts[3], pts[4]),
+                               (pts[0], pts[1]), (pts[2], pts[3]), (pts[5], pts[4])]:
+        L = math.hypot(x2 - x1, y2 - y1)
+        a = math.degrees(math.atan2(y2 - y1, x2 - x1))
+        bar = (cq.Workplane("XY").box(L, 4.0, 2.0, centered=(False, True, False))
+               .rotate((0, 0, 0), (0, 0, 1), a).translate((x1, y1, z_top)))
+        frame = bar if frame is None else frame.union(bar)
+    mega_mount = posts.union(frame)
+    for x, y in mega_screws:
+        mega_mount = mega_mount.cut(cyl(x, y, z_top - 1, 3.4, MEGA_STANDOFF_H + 2))
+    parts["Mega mount"] = mega_mount
+
+    # battery holder: walls + 3 lugs
+    bat = box(bat_x0, bat_y0, z_top, bat_in_l + 2 * RIM_T, bat_in_w + 2 * RIM_T, BAT_WALL_H)
+    for x, y in bat_pegs:
+        bat = bat.union(_lug(x, y, BAT_WALL_H))
+    bat = bat.cut(box(bat_x0 + RIM_T, bat_y0 + RIM_T, z_top, bat_in_l, bat_in_w, BAT_WALL_H))
+    bat = bat.cut(box(bat_x0 - 1, bat_y0 + RIM_T + 4, z_top + 2, RIM_T + 2, bat_in_w - 8, BAT_WALL_H))
+    bat = bat.cut(box(bat_x0 + RIM_T + bat_in_l / 2 - 10, bat_y0 - 1, z_top + 4, 20, RIM_T + 2, BAT_WALL_H))
+    for x, y in bat_pegs:
+        bat = bat.cut(_peg_hole(x, y))
+    parts["Battery holder"] = bat
+    return parts
+
+
+SPLIT_COLOURS = {"Base plate": (0.88, 0.88, 0.92), "Servo tower": (0.35, 0.7, 0.95),
+                 "Breadboard tray": (0.6, 0.85, 0.55), "Mega mount": (0.95, 0.55, 0.55),
+                 "Battery holder": (0.75, 0.6, 0.95)}
 
 
 # ---------------------------------------------------------------------------
@@ -345,7 +477,18 @@ def kit_parts(angle_deg=0.0, mega_hole=MEGA_HOLE_D, which="all"):
 
     # --- Mega ---------------------------------------------------------------
     add("ELEGOO MEGA 2560 R3", km.move(km.mega(mega_hole), mega_x0, mega_y0, z_top + MEGA_STANDOFF_H))
-    if MEGA_FIX == "screws":
+    if PRINT_STYLE == "split":
+        # Mega + Mega mount: M3 x 10 through the board and the standoff into a nut under the plate
+        _, _, tower_screws, mega_screws = split_layout()
+        for i, (x, y) in enumerate(mega_screws):
+            add(f"Screw M3x10 (Mega {i + 1})",
+                [("Screw", km.screw(x, y, z_mega, 3.0, 10.0, 5.5, 2.0), km.METAL),
+                 ("Nut", km.nut(x, y, z_top - PLATE_T + 0.1, NUT_AF, NUT_T), km.METAL)], kind="screw")
+        for i, (x, y) in enumerate(tower_screws):
+            add(f"Screw M3x8 (servo tower {i + 1})",
+                [("Screw", km.screw(x, y, z_top + FLANGE_T, 3.0, 8.0, 5.5, 2.0), km.METAL),
+                 ("Nut", km.nut(x, y, z_top - PLATE_T + 0.1, NUT_AF, NUT_T), km.METAL)], kind="screw")
+    elif MEGA_FIX == "screws":
         for i, (hx, hy) in enumerate(MEGA_HOLES):
             add(f"Screw M3x6 (Mega {i + 1})",
                 [("Screw", km.screw(mega_x0 + hx, mega_y0 + hy, z_mega, 3.0, 6.0, 5.5, 2.0), km.METAL)],
@@ -551,7 +694,10 @@ def slug(name):
 def main():
     global BRACKET_INFO
     here = os.path.dirname(os.path.abspath(__file__))
-    for d in ("step", "stl", os.path.join("step", "parts")):
+    import shutil
+    for d in (os.path.join("step", "parts"), os.path.join("step", "print"), os.path.join("stl", "print")):
+        shutil.rmtree(os.path.join(here, d), ignore_errors=True)
+    for d in ("step", "stl", os.path.join("step", "parts"), os.path.join("step", "print"), os.path.join("stl", "print")):
         os.makedirs(os.path.join(here, d), exist_ok=True)
 
     base = make_base()
@@ -563,9 +709,26 @@ def main():
     cq.exporters.export(base, os.path.join(here, "stl", "face_fan_base.stl"), tolerance=0.02, angularTolerance=0.1)
     cq.exporters.export(br, os.path.join(here, "stl", "face_fan_bracket.stl"), tolerance=0.02, angularTolerance=0.1)
 
+    # separate printed parts, each flat on the bed at the origin, ready to slice
+    split = make_split()
+    to_print = dict(split)
+    to_print["Fan bracket"] = br
+    for i, (name, solid) in enumerate(to_print.items()):
+        bbx = solid.val().BoundingBox()
+        flat = solid.translate((-(bbx.xmin + bbx.xmax) / 2, -(bbx.ymin + bbx.ymax) / 2, -bbx.zmin))
+        fn = f"{i + 1}_{slug(name)}"
+        cq.exporters.export(flat, os.path.join(here, "stl", "print", fn + ".stl"), tolerance=0.02, angularTolerance=0.1)
+        cq.exporters.export(flat, os.path.join(here, "step", "print", fn + ".step"))
+        print(f"Print part {fn}: {bbx.xlen:.0f} x {bbx.ylen:.0f} x {bbx.zlen:.0f} mm")
+
     # the whole fan: one component per part, its pieces inside
-    entries = {"Printed base": {"bodies": [("Body", base, (0.92, 0.92, 0.95))], "group": "fixed", "kind": "printed"},
-               "Printed fan bracket": {"bodies": [("Body", placed_bracket(br), (1.0, 0.78, 0.15))],
+    if PRINT_STYLE == "split":
+        entries = {f"Printed {n.lower()}": {"bodies": [("Body", sh, SPLIT_COLOURS[n])], "group": "fixed",
+                                            "kind": "printed"} for n, sh in split.items()}
+    else:
+        entries = {"Printed base": {"bodies": [("Body", base, (0.92, 0.92, 0.95))], "group": "fixed", "kind": "printed"}}
+    ground = next(iter(entries))
+    entries |= {"Printed fan bracket": {"bodies": [("Body", placed_bracket(br), (1.0, 0.78, 0.15))],
                                        "group": "turn", "kind": "printed"}}
     entries.update(kit_parts(0))
     asm = cq.Assembly(name="Face Fan")
@@ -580,13 +743,13 @@ def main():
     # joints for the Fusion script (positions in mm)
     mz = z_horn + zc
     joints = {
-        "ground": "Printed base",
+        "ground": ground,
         "pan": {"axis_point": [tower_cx, tower_cy, z_horn], "axis": "z", "limits_deg": [-90, 90],
                 "parent": "SG90 servo", "child": "Printed fan bracket",
                 "rides_along": [n for n, e in entries.items() if e["group"] in ("turn",) and n != "Printed fan bracket"]},
         "spin": {"axis_point": [tower_cx, tower_cy + y_front, mz], "axis": "y",
                  "parent": "DC motor", "child": "Fan blade"},
-        "fixed": [n for n, e in entries.items() if e["group"] == "fixed" and n != "Printed base"],
+        "fixed": [n for n, e in entries.items() if e["group"] == "fixed" and n != ground],
     }
     with open(os.path.join(here, "step", "joints.json"), "w") as fh:
         json.dump(joints, fh, indent=2)
@@ -600,7 +763,17 @@ def main():
           f"({sum(e['kind'] == 'wire' for e in entries.values())} wires/cables, "
           f"{sum(e['kind'] == 'screw' for e in entries.values())} screws)")
     bad = 0
-    for name, ok, text in check(base, br):
+    results = []
+    if PRINT_STYLE == "split":
+        names = list(split)
+        worst = max(vol(split[a].intersect(split[b])) for i, a in enumerate(names) for b in names[i + 1:])
+        results.append(("Separate printed parts do not overlap (pegs fit their holes)", worst < 0.05,
+                        f"worst overlap {worst:.3f} mm3"))
+        base = None
+        for sh in split.values():
+            base = sh if base is None else base.union(sh)
+    results += check(base, br)
+    for name, ok, text in results:
         print(("PASS " if ok else "FAIL ") + f"{name}: {text}")
         bad += not ok
     return 1 if bad else 0

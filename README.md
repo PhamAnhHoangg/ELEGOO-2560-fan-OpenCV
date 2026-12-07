@@ -137,9 +137,10 @@ Set `PORT = None` to test the camera without the board.
 
 [`cad/`](cad/) has the whole fan in 3D for Fusion: every part, wire and
 screw is its own component, and a Fusion script joins them so the fan turns
-and the blade spins. Two of the parts are printed: a base plate that holds the
-Mega, the breadboard (with the power module), the 9V battery and the servo
-tower, and a fan bracket that clamps onto the servo horn and holds the motor.
+and the blade spins. The body is 6 separate prints: a base plate, a servo
+tower, a breadboard tray, a Mega mount, a battery holder and a fan bracket that
+clamps onto the servo horn and holds the motor. They attach with pegs and M3
+screws ([`cad/stl/print/`](cad/stl/print/)).
 
 <img src="cad/renders/assembly.png" width="640" alt="3D-printed face fan body with all parts in place">
 

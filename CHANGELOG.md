@@ -8,7 +8,10 @@ The version lives in [`VERSION`](VERSION); the sketch prints it at start-up and
 
 First version of the 3D model (tag `model-v1`, number in
 [`cad/MODEL_VERSION`](cad/MODEL_VERSION)): the full face fan for Fusion with
-37 components, see [`cad/README.md`](cad/README.md).
+43 components, see [`cad/README.md`](cad/README.md). The printed body is 6
+separate parts: base plate, servo tower, breadboard tray, Mega mount, battery
+holder and fan bracket (`cad/stl/print/`), joined by pegs and M3 screws with
+nuts. The one-piece base is still there as an option.
 
 ## [1.5.0] - 2026-12-08
 
