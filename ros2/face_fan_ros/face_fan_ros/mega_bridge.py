@@ -37,14 +37,17 @@ class MegaBridge(Node):
         self.create_subscription(String, "/face_fan/command", self.on_command, 10)
         self.create_timer(0.05, self.poll)
         self.create_timer(1.0, self.status)
-        self.last_dry = None
+        self.last_dry = -1e9
 
     def on_command(self, msg):
         if self.link:
             self.link.write_line(msg.data)
-        elif msg.data != self.last_dry:
-            self.get_logger().info(f"would send: {msg.data}")
-            self.last_dry = msg.data
+        else:
+            # dry run: show what would go to the Mega, at most every 5 s
+            now = self.get_clock().now().nanoseconds / 1e9
+            if now - self.last_dry >= 5.0:
+                self.get_logger().info(f"dry run (no board), would send: {msg.data}")
+                self.last_dry = now
 
     def poll(self):
         if not self.link:

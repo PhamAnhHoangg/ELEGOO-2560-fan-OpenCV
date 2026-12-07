@@ -14,4 +14,6 @@ echo " Face Fan ROS 2 sim is starting."
 echo " Open http://localhost:6080 in your browser to see RViz."
 echo " Launch args: $LAUNCH_ARGS"
 echo "================================================================"
+# repeat the address now and then, so it isn't lost in the log
+( while sleep 60; do echo ">>> Face Fan sim running: open http://localhost:6080 in your browser"; done ) &
 exec ros2 launch face_fan_ros demo.launch.py $LAUNCH_ARGS
