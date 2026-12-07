@@ -114,7 +114,7 @@ fine for testing). Take the power module off and add 3 wires: Mega 5V → top
    board box at the top.
 5. Press **Upload** and wait for "Done uploading".
 6. Optional check: open the Serial Monitor at **115200 baud**. You should see
-   `Face Fan (Mega) v1.3.0 ready`. Type `50,80` and press Enter: the servo centres
+   `Face Fan (Mega) v1.4.0 ready`. Type `50,80` and press Enter: the servo centres
    and the fan spins for 2 seconds. **Close the Serial Monitor afterwards.**
 
 ### 2. Run the face tracking
@@ -135,14 +135,16 @@ Set `PORT = None` to test the camera without the board.
 
 ## 3D-printed body
 
-[`cad/`](cad/) has a printable body for the whole fan: one base plate that
-holds the Mega, the breadboard (with the power module), the 9V battery and the
-servo tower, and one fan bracket that clamps onto the servo horn and holds the
-motor. Open the STEP files in Fusion, slice the STL files.
+[`cad/`](cad/) has the whole fan in 3D for Fusion: every part, wire and
+screw is its own component, and a Fusion script joins them so the fan turns
+and the blade spins. Two of the parts are printed: a base plate that holds the
+Mega, the breadboard (with the power module), the 9V battery and the servo
+tower, and a fan bracket that clamps onto the servo horn and holds the motor.
 
 <img src="cad/renders/assembly.png" width="640" alt="3D-printed face fan body with all parts in place">
 
-Print settings, how to put it together and how to change the sizes are in
+How to open it in Fusion, print settings, how to put it together and how to
+change the sizes are in
 [`cad/README.md`](cad/README.md).
 
 ## ROS 2 demo
@@ -210,7 +212,7 @@ changing the number in `VERSION` publishes a new release automatically.
 face_fan_mega/face_fan_mega.ino   Arduino sketch for the Mega
 face_fan.py                       webcam face tracking (Python + OpenCV)
 ros2/                             ROS 2 package: nodes, URDF, RViz, launch file
-cad/                              3D-printable body: STEP (Fusion), STL, CAD script
+cad/                              3D model for Fusion (all parts, wires, screws), printable body (STL)
 requirements.txt                  Python packages
 wiring/                           wiring diagram, 3D steps (PNG + interactive HTML)
 media/                            demo videos and logo

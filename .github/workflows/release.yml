@@ -57,4 +57,5 @@ jobs:
             cad/stl/face_fan_base.stl
             cad/stl/face_fan_bracket.stl
             cad/step/face_fan_assembly.step
+            cad/fusion/FaceFanAssembly/FaceFanAssembly.py
           generate_release_notes: true

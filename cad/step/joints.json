@@ -1,0 +1,65 @@
+{
+  "ground": "Printed base",
+  "pan": {
+    "axis_point": [
+      89.0,
+      12.8,
+      62.400000000000006
+    ],
+    "axis": "z",
+    "limits_deg": [
+      -90,
+      90
+    ],
+    "parent": "SG90 servo",
+    "child": "Printed fan bracket",
+    "rides_along": [
+      "Servo horn",
+      "DC motor",
+      "Screw M2x6 (horn)"
+    ]
+  },
+  "spin": {
+    "axis_point": [
+      89.0,
+      -13.2,
+      77.05000000000001
+    ],
+    "axis": "y",
+    "parent": "DC motor",
+    "child": "Fan blade"
+  },
+  "fixed": [
+    "ELEGOO MEGA 2560 R3",
+    "Screw M3x6 (Mega 1)",
+    "Screw M3x6 (Mega 2)",
+    "Screw M3x6 (Mega 3)",
+    "Screw M3x6 (Mega 4)",
+    "Screw M3x6 (Mega 5)",
+    "Screw M3x6 (Mega 6)",
+    "Breadboard 830",
+    "Power supply module",
+    "L293D motor driver",
+    "9V battery",
+    "9V battery clip with DC plug",
+    "SG90 servo",
+    "Screw M2x8 (servo tab 1)",
+    "Screw M2x8 (servo tab 2)",
+    "SG90 servo cable",
+    "Jumper L293D pin 16 to + rail",
+    "Jumper L293D pin 13 to - rail",
+    "Jumper L293D pin 12 to - rail",
+    "Jumper L293D pin 4 to - rail",
+    "Jumper L293D pin 5 to - rail",
+    "Jumper L293D pin 8 to + rail",
+    "Jumper Mega 10 to L293D pin 1",
+    "Jumper Mega 9 to L293D pin 2",
+    "Jumper Mega 8 to L293D pin 7",
+    "Jumper Mega GND to - rail",
+    "Jumper Servo brown to - rail",
+    "Jumper Servo red to + rail",
+    "Jumper Servo orange to Mega 3",
+    "DC motor leads",
+    "USB cable (to the laptop)"
+  ]
+}

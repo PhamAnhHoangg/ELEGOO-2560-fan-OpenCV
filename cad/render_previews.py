@@ -109,10 +109,12 @@ def main():
 
     # 1. everything assembled, fan turned a little
     acts = [actor(base, printed_base), actor(f.placed_bracket(br, 25), printed_br)]
-    for name, (shape, rgb) in f.kit_parts(25).items():
-        acts.append(actor(shape, rgb))
+    for name, e in f.kit_parts(25).items():
+        acts += [actor(shape, rgb) for _, shape, rgb in e["bodies"]]
     render(acts, "assembly.png", (cx - 260, -230, 260), (cx, cy - 10, 30), zoom=1.25)
     render(acts, "assembly_back.png", (cx + 260, f.BASE_D + 230, 230), (cx, cy, 30), zoom=1.25)
+    render(acts, "wiring_closeup.png", (40, f.tray_y0 - 60, 150), (45, f.tray_y0 + 45, 15), zoom=1.0)
+    render(acts, "mega_closeup.png", (f.mega_x0 + 50, f.BASE_D + 90, 120), (f.mega_x0 + 50, f.mega_y0 + 25, 10), zoom=1.0)
 
     # 2. printed parts only
     render([actor(base, printed_base)], "printed_base.png", (cx - 220, -220, 260), (cx, cy, 15), zoom=1.3)
@@ -122,9 +124,9 @@ def main():
 
     # 3. close-up of the fan head
     acts = [actor(base, printed_base), actor(f.placed_bracket(br, 0), printed_br)]
-    for name, (shape, rgb) in f.kit_parts(0).items():
-        if name in ("SG90 servo", "DC motor", "Fan blade", "Servo horn"):
-            acts.append(actor(shape, rgb))
+    for name, e in f.kit_parts(0).items():
+        if name.startswith(("SG90", "DC motor", "Fan blade", "Servo horn", "Screw M2")) and e["kind"] != "wire":
+            acts += [actor(shape, rgb) for _, shape, rgb in e["bodies"]]
     tcx, tcy = f.tower_cx, f.tower_cy
     render(acts, "fan_head.png", (tcx - 160, tcy - 140, 130), (tcx, tcy - 10, 60), zoom=1.6)
 

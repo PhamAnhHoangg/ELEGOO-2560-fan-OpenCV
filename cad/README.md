@@ -1,32 +1,101 @@
-# 3D-printed body
+# 3D model and printed body
 
-Two printed parts hold every piece of the face fan.
+The whole face fan in 3D: two printed parts, every electronic part, every
+jumper wire along the real wiring, the cables and the screws. Each one is its
+own component, and in Fusion they are joined so the fan turns and the blade
+spins.
 
-| Printed part | File to slice | Size | What it holds |
-|---|---|---|---|
-| Base | [`stl/face_fan_base.stl`](stl/face_fan_base.stl) | 178 x 157 x 47 mm | ELEGOO Mega 2560 (6 press-fit pins), breadboard + power module (tray), 9V battery (cradle), SG90 servo (tower) |
-| Fan bracket | [`stl/face_fan_bracket.stl`](stl/face_fan_bracket.stl) | 41 x 39 x 25 mm | DC motor with fan blade, clamped to the servo horn |
-
-| Everything in place | Printed base | Fan head |
-|:---:|:---:|:---:|
-| ![assembly](renders/assembly.png) | ![base](renders/printed_base.png) | ![fan head](renders/fan_head.png) |
-
-| Fan bracket, top | Fan bracket, underneath (horn pocket) | From the back |
-|:---:|:---:|:---:|
-| ![bracket](renders/printed_bracket.png) | ![bracket underneath](renders/printed_bracket_under.png) | ![back](renders/assembly_back.png) |
+| Everything in place | From the back |
+|:---:|:---:|
+| ![assembly](renders/assembly.png) | ![back](renders/assembly_back.png) |
+| **Breadboard wiring** | **Mega, screws and USB** |
+| ![wiring](renders/wiring_closeup.png) | ![mega](renders/mega_closeup.png) |
 
 ## Open it in Fusion
 
-- [`step/face_fan_assembly.step`](step/face_fan_assembly.step): both printed
-  parts with the Mega, breadboard, power module, battery, servo, horn, motor and
-  blade in place, each one its own named, coloured component. Upload it in the
-  Fusion Data Panel (or File > Open) to see how it all fits.
-- [`step/face_fan_base.step`](step/face_fan_base.step) and
-  [`step/face_fan_bracket.step`](step/face_fan_bracket.step): the two printed
-  parts alone, as solid bodies you can edit (add your name with Emboss, round
-  more edges, and so on).
+**Everything joined (recommended):** run the Fusion script
+[`fusion/FaceFanAssembly`](fusion/FaceFanAssembly/FaceFanAssembly.py).
 
-## Print settings
+1. Download this repository (green **Code** button > **Download ZIP**) and unzip it.
+2. In Fusion: **Utilities > Add-Ins > Scripts and Add-Ins** (Shift+S).
+3. Next to **My Scripts** press **+** and pick the folder `cad/fusion/FaceFanAssembly`.
+4. Select **FaceFanAssembly** and press **Run**.
+
+It makes a new design called **Face Fan**, brings in all 37 components and
+joins them:
+
+| Joint | What it does |
+|---|---|
+| Printed base | grounded |
+| Every part that stays still | rigid joint to the base |
+| Servo turns the fan | revolute joint on the servo shaft, -90 to +90 degrees: the bracket, horn, horn screw and motor turn together |
+| Motor spins the blade | revolute joint on the motor shaft |
+
+**Just the parts:** upload [`step/face_fan_assembly.step`](step/face_fan_assembly.step)
+in the Fusion Data Panel (or File > Open). Same 37 named, coloured
+components, without joints. Every part is also its own file in
+[`step/parts/`](step/parts/), placed where it belongs, so you can insert only
+the ones you want (Insert > Insert into Current Design).
+
+## What is in the model
+
+**Electronic parts**
+
+| Component | Detail |
+|---|---|
+| ELEGOO MEGA 2560 R3 | PCB with the 6 mounting holes, header sockets (pin 3, 8, 9, 10, GND in the right places), USB-B, DC jack, ATmega2560, 16U2, crystal, reset button, ICSP, regulator, capacitors |
+| Breadboard 830 | all 830 holes, middle gap, + / - rail lines |
+| Power supply module | PCB, rail pins in all 4 rails, DC jack, USB-A, power button, regulator, capacitors, LED, both jumpers on 5V |
+| L293D motor driver | DIP-16 across the middle gap, columns 10-17, notch on the left |
+| SG90 servo | case, tabs, gear top, output spline, cable with 3-pin connector |
+| Servo horn | long 2-arm horn with its holes |
+| DC motor | 130-size can, end cap, front bush, shaft, terminals |
+| Fan blade | 4 pitched blades on a hub |
+| 9V battery | case, wrap, snaps |
+| 9V battery clip with DC plug | clip, red and black wires, barrel plug in the power module |
+
+**Wires** (colours match the [wiring pictures](../wiring/))
+
+| Wire | From | To |
+|---|---|---|
+| Red | L293D pin 16 (a10) | front + rail |
+| Black x2 | L293D pins 13, 12 (a13, a14) | front - rail |
+| Black x2 | L293D pins 4, 5 (i13, i14) | back - rail |
+| Red | L293D pin 8 (i17) | back + rail |
+| Purple | Mega 10 | L293D pin 1 (j10) |
+| Blue | Mega 9 | L293D pin 2 (j11) |
+| Cyan | Mega 8 | L293D pin 7 (j16) |
+| Black | Mega GND | back - rail |
+| Brown | servo connector | back - rail |
+| Red | servo connector | back + rail |
+| Orange | servo connector | Mega 3 |
+| Motor leads red / black | motor terminals | j12 / j15 |
+| USB cable | Mega USB-B | laptop |
+
+**Screws**
+
+| Screw | Where |
+|---|---|
+| 6 x M3 x 6 pan head | Mega to the standoffs |
+| 2 x M2 x 8 pan head (from the SG90 bag) | servo tabs to the tower |
+| 1 x M2 x 6 pan head | fan bracket + horn to the servo shaft |
+
+## Printed parts
+
+| Printed part | File to slice | Size | What it holds |
+|---|---|---|---|
+| Base | [`stl/face_fan_base.stl`](stl/face_fan_base.stl) | 178 x 157 x 47 mm | Mega (6 screw standoffs), breadboard + power module (tray), 9V battery + clip (cradle), SG90 servo (tower) |
+| Fan bracket | [`stl/face_fan_bracket.stl`](stl/face_fan_bracket.stl) | 41 x 39 x 25 mm | DC motor with fan blade, clamped to the servo horn |
+
+| Printed base | Fan head | Bracket, top | Bracket, underneath |
+|:---:|:---:|:---:|:---:|
+| ![base](renders/printed_base.png) | ![fan head](renders/fan_head.png) | ![bracket](renders/printed_bracket.png) | ![bracket underneath](renders/printed_bracket_under.png) |
+
+[`step/face_fan_base.step`](step/face_fan_base.step) and
+[`step/face_fan_bracket.step`](step/face_fan_bracket.step) are the two printed
+parts alone, as solid bodies you can edit.
+
+### Print settings
 
 | Setting | Value |
 |---|---|
@@ -37,54 +106,54 @@ Two printed parts hold every piece of the face fan.
 | Supports | none |
 | Orientation | as the file comes: base flat on the bed, bracket with its flat plate on the bed |
 
-The base needs a bed of at least 180 x 160 mm. The motor sleeve's top is flat,
-so it bridges without supports.
+The base needs a bed of at least 180 x 160 mm.
 
-## Putting it together
+### Putting it together
 
-1. **Servo:** push the SG90 into the tower from the top, wire end towards the
-   slot, so its tabs rest on the tower. Fix it with the two tab screws from the
-   servo bag.
+1. **Servo:** push the SG90 into the tower from the top, cable end towards the
+   slot, so its tabs rest on the tower. Fix it with the two M2 x 8 tab screws.
 2. **Horn and bracket:** press the long 2-arm horn onto the servo, pointing
    left to right, with the servo turned to the middle (90). Lay the bracket on
    it so the horn drops into the pocket underneath and the motor sleeve points
-   to the front. Fix both with the servo's horn screw through the centre hole.
+   to the front. Fix both with the M2 x 6 screw through the centre hole.
 3. **Motor:** slide the motor into the sleeve from the back, shaft first,
-   flat sides up and down, until it stops at the front lip. The ribs inside
-   hold it tight. Push the fan blade on the shaft.
+   flat sides up and down, until it stops at the front lip. Push the fan blade
+   on the shaft.
 4. **Breadboard:** peel the backing and stick it into the tray. The power
-   module stays on its left end as before.
-5. **Mega:** line its 6 holes up with the pins and press down near each pin
-   until the board sits on all 6 posts. USB and power jack point out of the left side.
-6. **Battery:** drop the 9V battery into the cradle, clip cable out of the end.
-
-The wiring does not change: follow the [wiring steps](../wiring/).
+   module sits on its left end.
+5. **Mega:** lay it on the 6 standoffs, USB and power jack out of the left
+   side, and fix it with the 6 M3 x 6 screws.
+6. **Battery:** clip it, drop it into the cradle with the clip at the open
+   end, and plug the DC plug into the power module.
+7. **Wires:** as in the tables above, or step by step with the
+   [wiring pictures](../wiring/).
 
 ## Fit (checked by the script)
 
-`python cad/face_fan_cad.py` builds the parts and checks them with the kit
-parts in place. Current result: every check passes.
+`python cad/face_fan_cad.py` builds everything and checks it. Current result:
+every check passes.
 
 | Check | Result |
 |---|---|
-| Parts clash at -90, -45, 0, +45, +90 degrees of servo turn | none |
-| Spinning blade (75 mm) clears the base and the tower | yes, at every angle |
+| Every part, wire and cable against the printed parts | no clash |
+| Every wire against the boards, chip, servo and battery | no clash |
+| Turning parts at -90, -45, 0, +45, +90 degrees | no clash with the base, bracket or servo |
+| Spinning blade from -90 to +90 degrees | clears the base, every part and every wire |
 | Blade tip height above the base | 36.6 mm |
-| Blade distance from the turning axis / tower corner | 31.8 mm / 24.8 mm |
 | Servo tabs on the tower top | 1.5 mm to spare at each end |
 | Drop-in gaps (servo, breadboard, battery, horn) | 0.25 mm each side |
 | Motor sleeve | 0.15 mm gap + 0.2 mm crush ribs each side |
-| Mega pins | 3.3 mm split pin in the 3.2 mm hole |
 
 ## Change a size
 
-All sizes are at the top of [`face_fan_cad.py`](face_fan_cad.py). Measure your
-part, change the number and run the script again: it remakes the STEP and STL
-files and repeats the checks.
+All sizes are at the top of [`face_fan_cad.py`](face_fan_cad.py); the detailed
+part models are in [`kit_models.py`](kit_models.py). Measure your part, change
+the number and run the script again: it remakes every STEP and STL file and
+repeats the checks.
 
 ```
 pip install cadquery
-python cad/face_fan_cad.py         # parts + fit checks
+python cad/face_fan_cad.py         # parts + fit checks (about a minute)
 python cad/render_previews.py      # preview pictures (Linux needs a display or xvfb-run)
 ```
 
@@ -97,4 +166,4 @@ Numbers worth checking on your parts first:
 | `BB_L`, `BB_W` | 165, 55 | breadboard |
 | `HORN_LEN` | 35 | long servo horn, tip to tip |
 | `FIT`, `SNUG` | 0.25, 0.15 | printer gaps: make bigger if parts don't go in, smaller if loose |
-| `MEGA_FIX` | `"pins"` | `"screws"` swaps the pins for M3 pilot holes |
+| `MEGA_FIX` | `"screws"` | `"pins"` swaps the screw standoffs for press-fit pins |

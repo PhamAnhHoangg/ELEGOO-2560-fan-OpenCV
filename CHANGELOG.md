@@ -4,6 +4,25 @@ All notable changes to this project. Versions follow [Semantic Versioning](https
 The version lives in [`VERSION`](VERSION); the sketch prints it at start-up and
 `face_fan.py` has it as `__version__`.
 
+## [1.4.0] - 2026-12-07
+
+### Added
+- Full 3D model of the fan for Fusion: every part is its own component with
+  real detail (Mega with header sockets, chips, USB and jack; breadboard with
+  all 830 holes; power module with jumpers; L293D; SG90 with its cable and
+  connector; motor; blade; 9V battery and clip with DC plug), every jumper
+  wire along the real wiring in its colour, the USB cable, and the screws.
+- Fusion script `cad/fusion/FaceFanAssembly` builds the design with joints:
+  base grounded, still parts rigid, servo joint (-90 to +90 degrees) that
+  turns the bracket, horn and motor, blade joint on the motor shaft.
+- Every part as its own STEP file in `cad/step/parts/`.
+- Fit checks now also cover the wires: no wire hits a part, and the spinning
+  blade misses every wire from -90 to +90 degrees.
+
+### Changed
+- The Mega is held by 6 M3 x 6 screws (press-fit pins are still an option).
+- Battery cradle is longer so the battery fits with its clip on.
+
 ## [1.3.0] - 2026-12-07
 
 ### Added
