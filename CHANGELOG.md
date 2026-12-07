@@ -4,6 +4,19 @@ All notable changes to this project. Versions follow [Semantic Versioning](https
 The version lives in [`VERSION`](VERSION); the sketch prints it at start-up and
 `face_fan.py` has it as `__version__`.
 
+## [1.1.0] - 2026-12-07
+
+### Added
+- ROS 2 Jazzy package [`ros2/face_fan_ros`](ros2/): `face_detector` (OpenCV),
+  `fan_controller` and `mega_bridge` (USB serial to the unchanged Mega sketch),
+  URDF model of the servo + fan, RViz view with the webcam picture, the person
+  and the airflow, and one launch file for the whole demo.
+- Sim mode (`source:=sim`): a drawn face walks around, so the demo runs with no
+  webcam and no board.
+- `ros2/webcam_stream.py`: shares the Windows webcam with WSL2.
+- Tests for the fan maths and the serial link; CI builds and tests the ROS 2
+  package on Jazzy and runs the sim demo.
+
 ## [1.0.0] - 2026-11-23
 
 First working release, tested on a real ELEGOO Mega 2560.
@@ -19,4 +32,5 @@ First working release, tested on a real ELEGOO Mega 2560.
 - Demo videos, README with setup and troubleshooting.
 - GitHub Actions: compile the sketch, check the Python script, automatic releases.
 
+[1.1.0]: https://github.com/PhamAnhHoangg/ELEGOO-2560-fan-OpenCV/releases/tag/v1.1.0
 [1.0.0]: https://github.com/PhamAnhHoangg/ELEGOO-2560-fan-OpenCV/releases/tag/v1.0.0

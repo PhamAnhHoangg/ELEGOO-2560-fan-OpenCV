@@ -1,5 +1,5 @@
 // Face Fan - Elegoo MEGA 2560 R3 version
-#define FACE_FAN_VERSION "1.0.0"   // keep in step with the VERSION file
+#define FACE_FAN_VERSION "1.1.0"   // keep in step with the VERSION file
 // Parts: Mega 2560, L293D chip on a breadboard, SG90 servo, DC motor + fan blade,
 //        breadboard power supply module (set to 5V) with a 9V battery.
 // Wiring (all jumper wires, no screw terminals):

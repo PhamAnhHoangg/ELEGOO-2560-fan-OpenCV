@@ -5,3 +5,6 @@ venv/
 .DS_Store
 Thumbs.db
 dist/
+build/
+install/
+log/

@@ -10,7 +10,7 @@
 [![Release](https://img.shields.io/github/v/release/PhamAnhHoangg/ELEGOO-2560-fan-OpenCV)](https://github.com/PhamAnhHoangg/ELEGOO-2560-fan-OpenCV/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-[Parts](#parts) · [Wiring](#wiring) · [Setup](#setup) · [How it works](#how-it-works) · [Troubleshooting](#troubleshooting) · [Versions](#versions)
+[Parts](#parts) · [Wiring](#wiring) · [Setup](#setup) · [ROS 2](#ros-2-demo) · [How it works](#how-it-works) · [Troubleshooting](#troubleshooting) · [Versions](#versions)
 
 </div>
 
@@ -114,7 +114,7 @@ fine for testing). Take the power module off and add 3 wires: Mega 5V → top
    board box at the top.
 5. Press **Upload** and wait for "Done uploading".
 6. Optional check: open the Serial Monitor at **115200 baud**. You should see
-   `Face Fan (Mega) v1.0.0 ready`. Type `50,80` and press Enter: the servo centres
+   `Face Fan (Mega) v1.1.0 ready`. Type `50,80` and press Enter: the servo centres
    and the fan spins for 2 seconds. **Close the Serial Monitor afterwards.**
 
 ### 2. Run the face tracking
@@ -132,6 +132,20 @@ python face_fan.py
 
 A webcam window opens with a green box around your face. Press **q** to quit.
 Set `PORT = None` to test the camera without the board.
+
+## ROS 2 demo
+
+The same fan also runs as a ROS 2 (Jazzy) project in [`ros2/`](ros2/): a face
+detector node, a fan controller node and a serial bridge node that talks to the
+same Mega sketch, plus a 3D model of the fan in RViz that turns and spins with
+the real one. Try it with no hardware at all:
+
+```
+ros2 launch face_fan_ros demo.launch.py source:=sim
+```
+
+Setup (WSL2 on Windows, sharing the Mega and the webcam), topics and demo tips
+are in [`ros2/README.md`](ros2/README.md).
 
 ## How it works
 
@@ -168,7 +182,7 @@ Settings you may want to change in the sketch:
 
 The current version is in [`VERSION`](VERSION) and every change is listed in
 [`CHANGELOG.md`](CHANGELOG.md). The sketch prints its version when it starts
-(`Face Fan (Mega) v1.0.0 ready.` in the Serial Monitor). Download a ready zip
+(`Face Fan (Mega) v1.1.0 ready.` in the Serial Monitor). Download a ready zip
 from [Releases](https://github.com/PhamAnhHoangg/ELEGOO-2560-fan-OpenCV/releases):
 changing the number in `VERSION` publishes a new release automatically.
 
@@ -177,6 +191,7 @@ changing the number in `VERSION` publishes a new release automatically.
 ```
 face_fan_mega/face_fan_mega.ino   Arduino sketch for the Mega
 face_fan.py                       webcam face tracking (Python + OpenCV)
+ros2/                             ROS 2 package: nodes, URDF, RViz, launch file
 requirements.txt                  Python packages
 wiring/                           wiring diagram, 3D steps (PNG + interactive HTML)
 media/                            demo videos and logo
@@ -186,7 +201,7 @@ VERSION, CHANGELOG.md             version number and change history
 ## Credits
 
 Built by **PhamAnhHoangg**. Claude (an AI assistant by Anthropic) was used as
-an assist tool for code suggestions and wiring diagrams.
+an assist tool for code suggestions, wiring diagrams and the ROS 2 package.
 
 ## License
 

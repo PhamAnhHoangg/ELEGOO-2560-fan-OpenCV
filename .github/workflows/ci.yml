@@ -18,6 +18,8 @@ jobs:
           grep -q "FACE_FAN_VERSION \"$v\"" face_fan_mega/face_fan_mega.ino || { echo "::error::face_fan_mega.ino does not say $v"; exit 1; }
           grep -q "__version__ = \"$v\"" face_fan.py || { echo "::error::face_fan.py does not say $v"; exit 1; }
           grep -q "## \[$v\]" CHANGELOG.md || { echo "::error::CHANGELOG.md has no entry for $v"; exit 1; }
+          grep -q "<version>$v</version>" ros2/face_fan_ros/package.xml || { echo "::error::ros2 package.xml does not say $v"; exit 1; }
+          grep -q "version=\"$v\"" ros2/face_fan_ros/setup.py || { echo "::error::ros2 setup.py does not say $v"; exit 1; }
 
   sketch:
     name: Compile the Mega sketch
@@ -47,3 +49,42 @@ jobs:
         run: |
           python -m py_compile face_fan.py
           python -c "import cv2; d = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml'); assert not d.empty(); print('OpenCV', cv2.__version__, 'face detector OK')"
+      - name: ROS 2 fan logic tests (no ROS needed)
+        run: |
+          pip install pytest
+          python -m pytest ros2/face_fan_ros/test -v
+
+  ros2:
+    name: ROS 2 package (Jazzy)
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          apt-get update
+          rosdep update --rosdistro jazzy
+          rosdep install --from-paths ros2 --ignore-src -y --skip-keys rviz2
+          apt-get install -y opencv-data
+      - name: Build and test
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --base-paths ros2
+          colcon test --base-paths ros2 --event-handlers console_direct+
+          colcon test-result --verbose
+      - name: Sim demo runs (no webcam, no board, no RViz)
+        run: |
+          source install/setup.bash
+          ros2 launch face_fan_ros demo.launch.py source:=sim rviz:=false > launch.log 2>&1 &
+          sleep 10
+          ok=1
+          timeout 15 ros2 topic echo --once /face_fan/command std_msgs/msg/String || ok=0
+          timeout 15 ros2 topic echo --once /joint_states sensor_msgs/msg/JointState || ok=0
+          timeout 15 ros2 topic echo --once /face_fan/face geometry_msgs/msg/PointStamped || ok=0
+          kill %1 || true
+          sleep 2
+          cat launch.log
+          [ "$ok" = 1 ] || { echo "::error::sim demo did not publish"; exit 1; }

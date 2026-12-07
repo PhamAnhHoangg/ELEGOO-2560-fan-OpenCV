@@ -42,7 +42,7 @@ jobs:
         run: |
           name="face-fan-mega-v${{ steps.v.outputs.version }}"
           mkdir -p "dist/$name"
-          cp -r face_fan_mega face_fan.py requirements.txt wiring README.md LICENSE VERSION CHANGELOG.md "dist/$name/"
+          cp -r face_fan_mega face_fan.py requirements.txt ros2 wiring README.md LICENSE VERSION CHANGELOG.md "dist/$name/"
           (cd dist && zip -qr "$name.zip" "$name")
       - if: steps.check.outputs.exists == 'false'
         uses: softprops/action-gh-release@v2

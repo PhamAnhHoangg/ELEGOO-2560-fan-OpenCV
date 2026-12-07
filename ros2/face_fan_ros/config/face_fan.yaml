@@ -1,0 +1,20 @@
+# Settings for the face fan nodes. Change them here, then run the launch file again.
+face_detector:
+  ros__parameters:
+    fps: 20.0
+    image_every: 2          # publish every 2nd picture to RViz
+
+fan_controller:
+  ros__parameters:
+    far: 10.0               # face width (% of the picture) when you are far away
+    close: 40.0             # face width when you are close
+    gentle: 40              # fan speed (%) when you are really close
+    face_timeout: 0.3       # seconds without a face before sending -1
+    # these three copy the sketch, so the RViz model moves like the real fan
+    left_angle: 150         # swap with right_angle if the fan turns AWAY from you
+    right_angle: 30
+    min_pwm: 130
+
+mega_bridge:
+  ros__parameters:
+    baud: 115200
