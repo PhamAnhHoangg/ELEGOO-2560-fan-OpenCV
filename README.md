@@ -155,6 +155,8 @@ detector node, a fan controller node and a serial bridge node that talks to the
 same Mega sketch, plus the full 3D model from [`cad/`](cad/) in RViz (every part and wire)
 that turns and spins with the real one.
 
+![ROS 2 sim in RViz](media/rviz_sim.jpg)
+
 **Try the sim on any computer** (only [Docker](https://www.docker.com/products/docker-desktop/) needed, no ROS install, start Docker Desktop first):
 
 ```

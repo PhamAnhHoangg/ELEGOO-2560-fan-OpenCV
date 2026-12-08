@@ -7,6 +7,8 @@ The Mega keeps running the normal
 [`face_fan_mega.ino`](../face_fan_mega/face_fan_mega.ino): nothing to re-upload.
 ROS 2 sends it the same `position,speed` lines that `face_fan.py` sends.
 
+![RViz: the full 3D model follows the smiling sim face](../media/rviz_sim.jpg)
+
 ```mermaid
 flowchart LR
     cam([webcam]) --> det[face_detector<br/>OpenCV]
