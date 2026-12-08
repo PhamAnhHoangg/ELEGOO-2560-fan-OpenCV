@@ -52,8 +52,9 @@ jobs:
           sleep 2
           docker run -d --name win -e VIEW=window -e DISPLAY=:99 -v /tmp/.X11-unix:/tmp/.X11-unix face-fan-sim
           sleep 30
-          docker exec win bash -c "source /ws/install/setup.bash && ros2 node list" | tee nodes.txt
-          grep -q rviz2 nodes.txt || { docker logs win | tail -40; echo "::error::RViz did not start in window mode"; exit 1; }
+          # RViz process alive and its window on the host screen
+          docker exec win pgrep -f "rviz2/rviz2" || { docker logs win | tail -40; echo "::error::RViz did not start in window mode"; exit 1; }
+          xwininfo -display :99 -root -tree | grep -i rviz || { echo "::error::no RViz window on the host screen"; exit 1; }
           xwd -root -display :99 -silent | convert xwd:- rviz_window.png
           convert rviz_window.png -resize 900x -quality 70 small.jpg
           echo "::group::screenshot base64"; base64 -w0 small.jpg; echo; echo "::endgroup::"
