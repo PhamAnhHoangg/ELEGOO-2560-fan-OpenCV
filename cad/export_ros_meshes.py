@@ -65,13 +65,18 @@ def hexcol(rgb):
 
 
 def main():
-    base = fc.make_base()
     br, zc, y_front = fc.make_bracket()
     fc.BRACKET_INFO = (br, zc, y_front)
-    entries = {"Printed base": {"bodies": [("Body", base, (0.92, 0.92, 0.95))], "group": "fixed"},
-               "Printed fan bracket": {"bodies": [("Body", fc.placed_bracket(br), (1.0, 0.78, 0.15))],
-                                       "group": "turn"}}
+    # same parts as the Fusion assembly (face_fan_cad.main)
+    if getattr(fc, "PRINT_STYLE", "one") == "split":
+        entries = {f"Printed {n.lower()}": {"bodies": [("Body", sh, fc.SPLIT_COLOURS[n])], "group": "fixed"}
+                   for n, sh in fc.make_split().items()}
+    else:
+        entries = {"Printed base": {"bodies": [("Body", fc.make_base(), (0.92, 0.92, 0.95))], "group": "fixed"}}
+    entries["Printed fan bracket"] = {"bodies": [("Body", fc.placed_bracket(br), (1.0, 0.78, 0.15))],
+                                      "group": "turn"}
     entries.update(fc.kit_parts(0))
+    print(f"{len(entries)} components: " + ", ".join(n for n in entries if n.startswith("Printed")))
 
     pivot = np.array([fc.tower_cx, fc.tower_cy, fc.z_horn])          # servo shaft, top of horn seat
     spin = np.array([fc.tower_cx, fc.tower_cy + y_front, fc.z_horn + zc])  # motor shaft
