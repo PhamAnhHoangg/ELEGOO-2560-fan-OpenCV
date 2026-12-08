@@ -55,6 +55,8 @@ cd ros2
 docker compose up window
 ```
 
+Or just double-click **`ros2/run_rviz_window.bat`** in File Explorer (and `run_rviz_browser.bat` for the browser version).
+
 On a Linux desktop: run `xhost +local:` once, then `docker compose up window-linux`.
 
 **RViz in the browser** (any computer, also Mac):
