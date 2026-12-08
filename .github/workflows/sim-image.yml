@@ -38,7 +38,7 @@ jobs:
       - name: Screenshot of RViz (browser mode)
         if: always()
         run: |
-          sudo apt-get install -y -qq imagemagick x11-apps xvfb > /dev/null
+          sudo apt-get install -y -qq imagemagick x11-apps x11-utils xvfb > /dev/null
           docker exec sim bash -c "xwd -root -display :1 -silent > /tmp/screen.xwd"
           docker cp sim:/tmp/screen.xwd .
           convert screen.xwd rviz_sim.png
