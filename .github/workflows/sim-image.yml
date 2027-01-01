@@ -83,7 +83,7 @@ jobs:
       - name: Version
         id: v
         run: echo "version=$(tr -d '[:space:]' < VERSION)" >> "$GITHUB_OUTPUT"
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         with:
           context: ros2
           file: ros2/docker/Dockerfile
